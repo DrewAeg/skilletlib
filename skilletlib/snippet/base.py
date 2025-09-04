@@ -453,7 +453,8 @@ class Snippet(ABC):
 
     def __render_output_metadata(self, output: dict, context: dict) -> dict:
         # fix for #78 allow filter_items to be rendered
-        keys = ("name", "capture_value", "capture_pattern", "capture_object", "capture_list", "filter_items")
+        # Andrew Aegerter: added `capture_xml` since it wasn't replacing jinja variables.
+        keys = ("name", "capture_value", "capture_pattern", "capture_object", "capture_list", "filter_items", "capture_xml")
         for k in keys:
             if k in output:
                 output[k] = self.render(output[k], context)
